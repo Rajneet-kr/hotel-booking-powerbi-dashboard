@@ -1,0 +1,68 @@
+table Dim_Properties
+	lineageTag: 9473e100-7c8c-4b96-b8bd-f26ed8e66c1f
+
+	column Property_ID
+		dataType: string
+		lineageTag: 18c34b98-b293-491f-9245-5ce19302d7bc
+		summarizeBy: none
+		sourceColumn: Property_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Property_Name
+		dataType: string
+		lineageTag: 6abe447e-7800-4f4a-8572-54faf11e86d0
+		summarizeBy: none
+		sourceColumn: Property_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: bdeebf81-3de8-471c-9c10-2830ad50fde6
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: b6930f76-6557-439a-a744-f4ba01e4d58e
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_Rooms
+		dataType: int64
+		formatString: 0
+		lineageTag: ccf2c20a-6383-4c67-a6da-7840dfa7978f
+		summarizeBy: none
+		sourceColumn: Total_Rooms
+
+		annotation SummarizationSetBy = Automatic
+
+	column Star_Rating
+		dataType: int64
+		formatString: 0
+		lineageTag: 72f48e80-512a-4833-a0d3-ea0a4865bb70
+		summarizeBy: none
+		sourceColumn: Star_Rating
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Properties = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\OMEN\Downloads\Hotel_Booking_System_PowerBI_Dataset.xlsx"), null, true),
+				    Dim_Properties_Sheet = Source{[Item="Dim_Properties",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Dim_Properties_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Property_ID", type text}, {"Property_Name", type text}, {"City", type text}, {"Category", type text}, {"Total_Rooms", Int64.Type}, {"Star_Rating", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,61 @@
+table Dim_RoomTypes
+	lineageTag: f5a5d110-1354-4bd8-b486-b983e2b8d224
+
+	column Room_Type_ID
+		dataType: string
+		lineageTag: 58aa3e6c-0ba0-4a7b-a3c5-9fe18ffcdd77
+		summarizeBy: none
+		sourceColumn: Room_Type_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Room_Class
+		dataType: string
+		lineageTag: acdbfd2d-729a-409b-89c7-f0d37ae3d6cb
+		summarizeBy: none
+		sourceColumn: Room_Class
+
+		annotation SummarizationSetBy = Automatic
+
+	column Base_ADR_INR
+		dataType: decimal
+		formatString: "₹"#,##0;("₹"#,##0);"₹"0
+		lineageTag: e918e76d-32ab-4e95-9b4d-09e7f7f40ca7
+		summarizeBy: none
+		sourceColumn: Base_ADR_INR
+
+		annotation SummarizationSetBy = Automatic
+
+	column Max_Occupancy
+		dataType: int64
+		formatString: 0
+		lineageTag: e457ac02-53c2-46d5-b7c9-4e2cb706f44d
+		summarizeBy: none
+		sourceColumn: Max_Occupancy
+
+		annotation SummarizationSetBy = Automatic
+
+	column Meal_Allowance_Per_Night
+		dataType: decimal
+		formatString: "₹"#,##0;("₹"#,##0);"₹"0
+		lineageTag: df26072a-66ef-4c33-aea6-44f9e8ce4be5
+		summarizeBy: none
+		sourceColumn: Meal_Allowance_Per_Night
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_RoomTypes = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\OMEN\Downloads\Hotel_Booking_System_PowerBI_Dataset.xlsx"), null, true),
+				    Dim_RoomTypes_Sheet = Source{[Item="Dim_RoomTypes",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Dim_RoomTypes_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Room_Type_ID", type text}, {"Room_Class", type text}, {"Base_ADR_INR", Currency.Type}, {"Max_Occupancy", Int64.Type}, {"Meal_Allowance_Per_Night", Currency.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

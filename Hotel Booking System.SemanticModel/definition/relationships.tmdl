@@ -1,0 +1,36 @@
+relationship 30f6d785-842c-4f36-813e-f1d3bc5d51b2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dim_Date.Date
+	toColumn: LocalDateTable_20e7074b-7f3a-437d-b582-69f87f40117b.Date
+
+relationship 7a26bddf-0d2b-4f36-887b-35c9bb9fdd9b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact_Bookings.Booking_Date
+	toColumn: LocalDateTable_935b42b2-880a-4440-a2bf-cd64bfd03430.Date
+
+relationship 83399727-f9f1-407f-9324-1f56a7679e9c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact_Bookings.CheckOut_Date
+	toColumn: LocalDateTable_7f22eaf0-9eea-422f-9d28-9f8ca4b019b6.Date
+
+relationship c33647e2-2971-4233-8b57-c644ef993bfd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact_Bookings.Status_Update_Date
+	toColumn: LocalDateTable_aa2af093-292c-4f02-bce5-0b472a158eb2.Date
+
+relationship AutoDetected_a5a891dd-a20a-47ee-80fe-3ca890ddd069
+	fromColumn: Fact_Bookings.Channel_ID
+	toColumn: Dim_Channels.Channel_ID
+
+relationship AutoDetected_bd76932f-204b-4d99-ab84-bcd84f083a02
+	fromColumn: Fact_Bookings.Property_ID
+	toColumn: Dim_Properties.Property_ID
+
+relationship AutoDetected_bb45d3d6-b319-4f75-9789-646e68a393b9
+	fromColumn: Fact_Bookings.Room_Type_ID
+	toColumn: Dim_RoomTypes.Room_Type_ID
+
+relationship 8dbf0fb6-8ed8-26f2-dd9b-3fb799620a88
+	fromColumn: Fact_Bookings.CheckIn_Date
+	toColumn: Dim_Date.Date
+

@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 82.418884223701809,
+            "y": 871.6572424829227
+          },
+          "nodeIndex": "Dim_Channels",
+          "nodeLineageTag": "a869ff6c-17ad-42eb-b307-720791c7b542",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 892.36196858841174,
+            "y": 90.348621241461331
+          },
+          "nodeIndex": "Dim_Date",
+          "nodeLineageTag": "828468c0-3113-4a0e-b4e5-13a2f39b6b46",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": -50
+          },
+          "nodeIndex": "Dim_Properties",
+          "nodeLineageTag": "9473e100-7c8c-4b96-b8bd-f26ed8e66c1f",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 840.12196858841162,
+            "y": 598.57154310200212
+          },
+          "nodeIndex": "Dim_RoomTypes",
+          "nodeLineageTag": "f5a5d110-1354-4bd8-b486-b983e2b8d224",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 259.07200195312492,
+            "y": 381.16
+          },
+          "nodeIndex": "Fact_Bookings",
+          "nodeLineageTag": "f9a1f811-40e0-4e6a-a892-b36d80502003",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1126.3619685884119,
+            "y": 496.82862124146141
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "f89b4988-337d-424f-beda-d5b242e9433f",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 49.590342827053831,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

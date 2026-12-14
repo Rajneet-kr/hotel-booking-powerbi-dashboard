@@ -1,0 +1,90 @@
+table _Measures
+	lineageTag: f89b4988-337d-424f-beda-d5b242e9433f
+
+	measure 'Total Bookings' = COUNTROWS(Fact_Bookings)
+		formatString: 0
+		lineageTag: e8829571-8fc0-40eb-9138-161adcb05d89
+
+	measure 'Confirmed Bookings' = CALCULATE([Total Bookings], Fact_Bookings[Is_Canceled] = 0)
+		formatString: 0
+		lineageTag: 8feb4455-8ffc-40fa-8f43-1e4b007ff328
+
+	measure 'Total Room Nights Sold' = CALCULATE(SUM(Fact_Bookings[Total_Nights]), Fact_Bookings[Is_Canceled] = 0)
+		formatString: 0
+		lineageTag: 6d28f316-74b9-4e6e-b9a1-f5707396f93f
+
+	measure 'Available Room Nights' = SUMX(Dim_Properties, Dim_Properties[Total_Rooms] * COUNTROWS(Dim_Date))
+		formatString: 0
+		lineageTag: c6502773-82e4-4dba-92d8-899a632002cb
+
+	measure 'Occupancy %' = DIVIDE([Total Room Nights Sold], [Available Room Nights], 0)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: b55cb28a-63e7-4e98-bb08-ea48be640c74
+
+	measure 'Realized Revenue' = SUM(Fact_Bookings[Realized_Revenue_INR])
+		formatString: "₹"#,##0;("₹"#,##0);"₹"0
+		lineageTag: ae3d8d45-d276-458c-9584-50134f3ead94
+
+	measure 'Net Revenue' = SUM(Fact_Bookings[Net_Revenue_INR])
+		formatString: "₹"#,##0;("₹"#,##0);"₹"0
+		lineageTag: f9a2ccb9-39bb-439c-82b1-c27965e3d6a2
+
+	measure 'Total OTA Commission' = SUM(Fact_Bookings[OTA_Commission_INR])
+		formatString: "₹"#,##0;("₹"#,##0);"₹"0
+		lineageTag: 2b6ac2b0-3029-4ff3-9738-398a10babbb7
+
+	measure 'Revenue Lost to Cancellations' = SUM(Fact_Bookings[Revenue_Lost_Cancellation_INR])
+		formatString: "₹"#,##0;("₹"#,##0);"₹"0
+		lineageTag: 5c75d24f-5295-4bf6-8fb7-cb9bbd231e1f
+
+	measure ADR = DIVIDE(CALCULATE(SUM(Fact_Bookings[Gross_Room_Revenue_INR]), Fact_Bookings[Is_Canceled] = 0), [Total Room Nights Sold], 0)
+		formatString: "₹"#,##0;("₹"#,##0);"₹"0
+		lineageTag: 6aaa7aad-8fd9-4b3e-9844-0ff40279b2f7
+
+	measure RevPAR = DIVIDE(CALCULATE(SUM(Fact_Bookings[Gross_Room_Revenue_INR]), Fact_Bookings[Is_Canceled] = 0), [Available Room Nights], 0)
+		formatString: "₹"#,##0;("₹"#,##0);"₹"0
+		lineageTag: 9bf3545a-8cd6-4a9e-9d6a-83749b3a5de4
+
+	measure 'Cancellation Rate %' = DIVIDE(CALCULATE([Total Bookings], Fact_Bookings[Is_Canceled] = 1), [Total Bookings], 0)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: df252c1b-424c-4e06-9388-b4b4d10dd89d
+
+	measure 'Repeat Guest Rate %' = DIVIDE(CALCULATE([Confirmed Bookings], Fact_Bookings[Is_Repeated_Guest] = 1), [Confirmed Bookings], 0)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: b5cda543-02ab-4698-9df7-486eca4aea3a
+
+	measure 'Avg Guest Rating' = AVERAGE(Fact_Bookings[Guest_Rating])
+		formatString: 0.0
+		lineageTag: b88975fe-ba03-48cc-86d7-80c95b2e8d5a
+
+	measure 'Avg Lead Time' = AVERAGE(Fact_Bookings[Lead_Time_Days])
+		lineageTag: 346007ce-3aaa-4548-b22b-e190763836f3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Length of Stay' = CALCULATE(AVERAGE(Fact_Bookings[Total_Nights]), Fact_Bookings[Is_Canceled] = 0)
+		formatString: 0.0
+		lineageTag: 31467932-982c-4644-a090-6a88d0c4a49e
+
+	column Column1
+		dataType: string
+		isHidden
+		lineageTag: fec10c7a-1bb3-4f1b-b97e-5c3de79ebd0b
+		summarizeBy: none
+		sourceColumn: Column1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

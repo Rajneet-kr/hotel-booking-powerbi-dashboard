@@ -1,0 +1,329 @@
+table Fact_Bookings
+	lineageTag: f9a1f811-40e0-4e6a-a892-b36d80502003
+
+	column Booking_ID
+		dataType: string
+		lineageTag: 5eac96e5-98e2-4594-aad7-30d23ddd3a6c
+		summarizeBy: none
+		sourceColumn: Booking_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Booking_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 28026ca1-2f21-4994-8018-1d99b1c70d46
+		summarizeBy: none
+		sourceColumn: Booking_Date
+
+		variation Variation
+			isDefault
+			relationship: 7a26bddf-0d2b-4f36-887b-35c9bb9fdd9b
+			defaultHierarchy: LocalDateTable_935b42b2-880a-4440-a2bf-cd64bfd03430.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CheckIn_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 56663e04-4c26-471c-ac61-85beee721e8e
+		summarizeBy: none
+		sourceColumn: CheckIn_Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CheckOut_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 67abd6a8-9467-46af-a6ad-3abc8f50db3a
+		summarizeBy: none
+		sourceColumn: CheckOut_Date
+
+		variation Variation
+			isDefault
+			relationship: 83399727-f9f1-407f-9324-1f56a7679e9c
+			defaultHierarchy: LocalDateTable_7f22eaf0-9eea-422f-9d28-9f8ca4b019b6.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Status_Update_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9a72093e-2719-4c25-9b93-c6f8b4ae7298
+		summarizeBy: none
+		sourceColumn: Status_Update_Date
+
+		variation Variation
+			isDefault
+			relationship: c33647e2-2971-4233-8b57-c644ef993bfd
+			defaultHierarchy: LocalDateTable_aa2af093-292c-4f02-bce5-0b472a158eb2.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Property_ID
+		dataType: string
+		lineageTag: f2553179-491d-4c0e-99d8-e2eb47514bde
+		summarizeBy: none
+		sourceColumn: Property_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Room_Type_ID
+		dataType: string
+		lineageTag: f2ca35b3-d116-4e23-9d29-08c82134b4c5
+		summarizeBy: none
+		sourceColumn: Room_Type_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Channel_ID
+		dataType: string
+		lineageTag: 685f5e0b-9f68-44c8-8a43-e81768323883
+		summarizeBy: none
+		sourceColumn: Channel_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Guest_ID
+		dataType: string
+		lineageTag: bf1dee6b-325e-4912-88ae-77b181d211bd
+		summarizeBy: none
+		sourceColumn: Guest_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Guest_Country
+		dataType: string
+		lineageTag: 998b914d-423e-45d6-bd84-799a9dc748df
+		summarizeBy: none
+		sourceColumn: Guest_Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer_Type
+		dataType: string
+		lineageTag: 2b64d439-ef67-454f-ba2e-89bbf90452fb
+		summarizeBy: none
+		sourceColumn: Customer_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Is_Repeated_Guest
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f83c6df-ec07-4bb2-9508-c7d34425a25c
+		summarizeBy: sum
+		sourceColumn: Is_Repeated_Guest
+
+		annotation SummarizationSetBy = Automatic
+
+	column Adults
+		dataType: int64
+		formatString: 0
+		lineageTag: f101d2be-4bff-4c60-9d1a-d1e13c890f2a
+		summarizeBy: sum
+		sourceColumn: Adults
+
+		annotation SummarizationSetBy = Automatic
+
+	column Children
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b11d7b6-80cc-451d-a051-48543f88496f
+		summarizeBy: sum
+		sourceColumn: Children
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_Guests
+		dataType: int64
+		formatString: 0
+		lineageTag: 512bf7d4-9be6-4287-a743-8cf283017083
+		summarizeBy: sum
+		sourceColumn: Total_Guests
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lead_Time_Days
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b30e07e-7dcd-4ff9-a514-d9549d4e5eb0
+		summarizeBy: sum
+		sourceColumn: Lead_Time_Days
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekday_Nights
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f76885d-3215-45da-a4bc-911a1ef77698
+		summarizeBy: sum
+		sourceColumn: Weekday_Nights
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekend_Nights
+		dataType: int64
+		formatString: 0
+		lineageTag: 963a158e-51f6-428d-99d5-0f208e48a7a2
+		summarizeBy: sum
+		sourceColumn: Weekend_Nights
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_Nights
+		dataType: int64
+		formatString: 0
+		lineageTag: f37baec9-2dc3-4f99-a3e2-3fab2de58c33
+		summarizeBy: sum
+		sourceColumn: Total_Nights
+
+		annotation SummarizationSetBy = Automatic
+
+	column Meal_Plan
+		dataType: string
+		lineageTag: 4997bfe1-7642-42f3-b0d4-c60468dbdc3f
+		summarizeBy: none
+		sourceColumn: Meal_Plan
+
+		annotation SummarizationSetBy = Automatic
+
+	column Deposit_Type
+		dataType: string
+		lineageTag: 2ddcee13-87cd-45f5-81b2-2e633b0730e2
+		summarizeBy: none
+		sourceColumn: Deposit_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Special_Requests
+		dataType: int64
+		formatString: 0
+		lineageTag: dcc97152-5193-4d19-bb25-0279460cd917
+		summarizeBy: sum
+		sourceColumn: Special_Requests
+
+		annotation SummarizationSetBy = Automatic
+
+	column Booking_Status
+		dataType: string
+		lineageTag: 3ca02fc8-f011-4142-ab71-8bedd476c06a
+		summarizeBy: none
+		sourceColumn: Booking_Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Is_Canceled
+		dataType: int64
+		formatString: 0
+		lineageTag: 771490e5-ca62-4a42-b02d-77754b6c131c
+		summarizeBy: sum
+		sourceColumn: Is_Canceled
+
+		annotation SummarizationSetBy = Automatic
+
+	column ADR_INR
+		dataType: double
+		formatString: "₹"#,##0;("₹"#,##0);"₹"0
+		lineageTag: 46434cd8-a21c-4265-88ab-0037fa99d1fe
+		summarizeBy: sum
+		sourceColumn: ADR_INR
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gross_Room_Revenue_INR
+		dataType: double
+		formatString: "₹"#,##0;("₹"#,##0);"₹"0
+		lineageTag: dd1fff2e-fef2-4223-8758-8655235479bf
+		summarizeBy: sum
+		sourceColumn: Gross_Room_Revenue_INR
+
+		annotation SummarizationSetBy = Automatic
+
+	column Meal_Ancillary_Revenue_INR
+		dataType: double
+		formatString: "₹"#,##0;("₹"#,##0);"₹"0
+		lineageTag: 963d3c57-5964-4d94-a693-f230fd9013cf
+		summarizeBy: sum
+		sourceColumn: Meal_Ancillary_Revenue_INR
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gross_Total_Revenue_INR
+		dataType: double
+		formatString: "₹"#,##0;("₹"#,##0);"₹"0
+		lineageTag: 8e05cd66-d59d-491a-83ba-198182a5b21f
+		summarizeBy: sum
+		sourceColumn: Gross_Total_Revenue_INR
+
+		annotation SummarizationSetBy = Automatic
+
+	column Realized_Revenue_INR
+		dataType: double
+		formatString: "₹"#,##0;("₹"#,##0);"₹"0
+		lineageTag: ebccb0ec-d5cd-4a6a-acee-69258b141ecb
+		summarizeBy: sum
+		sourceColumn: Realized_Revenue_INR
+
+		annotation SummarizationSetBy = Automatic
+
+	column Revenue_Lost_Cancellation_INR
+		dataType: double
+		formatString: "₹"#,##0;("₹"#,##0);"₹"0
+		lineageTag: a92f4bc3-fb92-4cfe-8b80-05c59ce1456d
+		summarizeBy: sum
+		sourceColumn: Revenue_Lost_Cancellation_INR
+
+		annotation SummarizationSetBy = Automatic
+
+	column OTA_Commission_INR
+		dataType: double
+		formatString: "₹"#,##0;("₹"#,##0);"₹"0
+		lineageTag: 1780f17c-466a-4cb0-abfa-f5d02ef078dd
+		summarizeBy: sum
+		sourceColumn: OTA_Commission_INR
+
+		annotation SummarizationSetBy = Automatic
+
+	column Net_Revenue_INR
+		dataType: double
+		formatString: "₹"#,##0;("₹"#,##0);"₹"0
+		lineageTag: 7f052b82-5cb8-41d8-9b5d-2ab7c85150cd
+		summarizeBy: sum
+		sourceColumn: Net_Revenue_INR
+
+		annotation SummarizationSetBy = Automatic
+
+	column Guest_Rating
+		dataType: double
+		lineageTag: 40bc86fb-6ef4-4685-b7b2-11c71e6610bd
+		summarizeBy: sum
+		sourceColumn: Guest_Rating
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Fact_Bookings = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\OMEN\Downloads\Hotel_Booking_System_PowerBI_Dataset.xlsx"), null, true),
+				    Fact_Bookings_Sheet = Source{[Item="Fact_Bookings",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Fact_Bookings_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Booking_ID", type text}, {"Booking_Date", type date}, {"CheckIn_Date", type date}, {"CheckOut_Date", type date}, {"Status_Update_Date", type date}, {"Property_ID", type text}, {"Room_Type_ID", type text}, {"Channel_ID", type text}, {"Guest_ID", type text}, {"Guest_Country", type text}, {"Customer_Type", type text}, {"Is_Repeated_Guest", Int64.Type}, {"Adults", Int64.Type}, {"Children", Int64.Type}, {"Total_Guests", Int64.Type}, {"Lead_Time_Days", Int64.Type}, {"Weekday_Nights", Int64.Type}, {"Weekend_Nights", Int64.Type}, {"Total_Nights", Int64.Type}, {"Meal_Plan", type text}, {"Deposit_Type", type text}, {"Special_Requests", Int64.Type}, {"Booking_Status", type text}, {"Is_Canceled", Int64.Type}, {"ADR_INR", type number}, {"Gross_Room_Revenue_INR", type number}, {"Meal_Ancillary_Revenue_INR", type number}, {"Gross_Total_Revenue_INR", type number}, {"Realized_Revenue_INR", type number}, {"Revenue_Lost_Cancellation_INR", type number}, {"OTA_Commission_INR", type number}, {"Net_Revenue_INR", type number}, {"Guest_Rating", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

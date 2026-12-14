@@ -1,0 +1,29 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Dim_Channels","Dim_Date","Dim_Properties","Dim_RoomTypes","Fact_Bookings","_Measures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Dim_Channels
+ref table Dim_Date
+ref table DateTableTemplate_235e5b3e-0d0f-4d1a-bb63-54185030bc0e
+ref table LocalDateTable_20e7074b-7f3a-437d-b582-69f87f40117b
+ref table Dim_Properties
+ref table Dim_RoomTypes
+ref table Fact_Bookings
+ref table LocalDateTable_935b42b2-880a-4440-a2bf-cd64bfd03430
+ref table LocalDateTable_7f22eaf0-9eea-422f-9d28-9f8ca4b019b6
+ref table LocalDateTable_aa2af093-292c-4f02-bce5-0b472a158eb2
+ref table _Measures
+
+ref cultureInfo en-US
+

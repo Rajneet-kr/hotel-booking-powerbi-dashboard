@@ -1,0 +1,115 @@
+table Dim_Date
+	lineageTag: 828468c0-3113-4a0e-b4e5-13a2f39b6b46
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 49b5cc33-c992-47f5-bf73-6efee9359dd9
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 30f6d785-842c-4f36-813e-f1d3bc5d51b2
+			defaultHierarchy: LocalDateTable_20e7074b-7f3a-437d-b582-69f87f40117b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: c5fe3d10-dda6-4ee5-8efa-7c15bd66fe99
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: string
+		lineageTag: 12a5bfcc-7ae5-4d52-acb0-9db582e66a34
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month_Num
+		dataType: int64
+		formatString: 0
+		lineageTag: e10d79aa-8d69-41ec-9edb-e467af50e86d
+		summarizeBy: sum
+		sourceColumn: Month_Num
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month_Name
+		dataType: string
+		lineageTag: 9d7ed44b-d416-454b-95f7-d326f119c34a
+		summarizeBy: none
+		sourceColumn: Month_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month_Short
+		dataType: string
+		lineageTag: b07dde8a-ed7d-46c0-b0e0-baf6ea86f475
+		summarizeBy: none
+		sourceColumn: Month_Short
+		sortByColumn: Month_Num
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year_Month
+		dataType: string
+		lineageTag: 35699525-ddce-4502-bcb9-e970fefadf46
+		summarizeBy: none
+		sourceColumn: Year_Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week_Num
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d228e659-b873-4129-b10b-8db43c63c313
+		summarizeBy: sum
+		sourceColumn: Week_Num
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day_Name
+		dataType: string
+		lineageTag: 8b75db87-d4c4-493c-ad03-0ced138daad6
+		summarizeBy: none
+		sourceColumn: Day_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day_Type
+		dataType: string
+		lineageTag: ff44bca5-7a80-48ae-b009-4b7c7c1d8e1e
+		summarizeBy: none
+		sourceColumn: Day_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Date = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\OMEN\Downloads\Hotel_Booking_System_PowerBI_Dataset.xlsx"), null, true),
+				    Dim_Date_Sheet = Source{[Item="Dim_Date",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Dim_Date_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Date", type date}, {"Year", Int64.Type}, {"Quarter", type text}, {"Month_Num", Int64.Type}, {"Month_Name", type text}, {"Month_Short", type text}, {"Year_Month", type text}, {"Week_Num", Int64.Type}, {"Day_Name", type text}, {"Day_Type", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

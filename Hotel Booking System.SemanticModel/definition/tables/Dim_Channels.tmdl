@@ -1,0 +1,52 @@
+table Dim_Channels
+	lineageTag: a869ff6c-17ad-42eb-b307-720791c7b542
+
+	column Channel_ID
+		dataType: string
+		lineageTag: 0fd4804f-5d32-4df3-a5ce-d5d302adff18
+		summarizeBy: none
+		sourceColumn: Channel_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Booking_Platform
+		dataType: string
+		lineageTag: e0b7985e-eb23-475d-bbca-f6cc7e2681b2
+		summarizeBy: none
+		sourceColumn: Booking_Platform
+
+		annotation SummarizationSetBy = Automatic
+
+	column Market_Segment
+		dataType: string
+		lineageTag: f1cb4879-ca19-426d-b2dd-41f185788519
+		summarizeBy: none
+		sourceColumn: Market_Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column Commission_Pct
+		dataType: double
+		lineageTag: a701b9a9-ba64-40b7-be35-af77b41192bc
+		summarizeBy: none
+		sourceColumn: Commission_Pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Dim_Channels = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\OMEN\Downloads\Hotel_Booking_System_PowerBI_Dataset.xlsx"), null, true),
+				    Dim_Channels_Sheet = Source{[Item="Dim_Channels",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Dim_Channels_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Channel_ID", type text}, {"Booking_Platform", type text}, {"Market_Segment", type text}, {"Commission_Pct", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
