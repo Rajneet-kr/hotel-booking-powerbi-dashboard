@@ -38,6 +38,16 @@ An interactive, 3-page Business Intelligence dashboard built in **Microsoft Powe
 
 ---
 
+## Python Exploratory Data Analysis (EDA)
+
+A reproducible Python, Pandas, and Matplotlib EDA workflow validates the 5-sheet Star Schema dataset, checks data types, missing values (`Guest_Rating` nulls on canceled/uncompleted stays), and primary-key uniqueness, reconciles all core KPIs with the Power BI `_Measures` table, and exports 300-DPI charts:
+
+- **`hotel_booking_eda.ipynb`** — Interactive Jupyter Notebook with data profiling, KPI reconciliation, and embedded charts.
+- **`hotel_booking_eda.py`** — Standalone Python script to run the full EDA pipeline and regenerate all PNG visualizations (`python hotel_booking_eda.py`).
+- **`charts/`** — Exported 300-DPI Matplotlib PNG charts (`monthly_revenue_trend.png`, `cancellation_rate_by_platform.png`, `revenue_by_room_class.png`, `meal_plan_ancillary_revenue.png`).
+
+---
+
 ## Repository Structure
 
 ```text
@@ -46,4 +56,8 @@ An interactive, 3-page Business Intelligence dashboard built in **Microsoft Powe
 ├── Hotel Booking System.SemanticModel/            # TMDL tables, relationships & _Measures
 ├── Hotel_Booking_System_PowerBI_Dataset.xlsx      # 5-sheet Star Schema dataset
 ├── Hotel_Booking_System_PowerBI_Presentation.pptx # 15-slide project presentation
+├── hotel_booking_eda.ipynb                        # Executed Python EDA Jupyter Notebook
+├── hotel_booking_eda.py                           # Standalone Python EDA & chart script
+├── charts/                                        # 300-DPI Matplotlib EDA PNG charts
 └── .gitignore
+```
